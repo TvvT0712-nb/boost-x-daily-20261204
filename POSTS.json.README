@@ -1,0 +1,14 @@
+# POSTS.json — placeholder, fill after posting
+
+This file is `{"posts": []}` on purpose. The four X posts do not exist yet:
+the build agent has no live-browser access and cannot post to X. The exact
+draft texts are in DRAFT-POSTS.md; the parent (or user, in the logged-in
+Chrome window for @TvvTI) posts them, then replaces this placeholder with
+the four new post addresses, in post order:
+
+{"posts": ["https://x.com/TvvTI/status/<id1>", "https://x.com/TvvTI/status/<id2>", "https://x.com/TvvTI/status/<id3>", "https://x.com/TvvTI/status/<id4>"]}
+
+After filling it in, run `node validate-posts.mjs` (checks the list against
+the gate rules: list form, 1–4 distinct x.com/TvvTI status URLs, a play
+code in each draft, no repeated wording across the four drafts) and
+`node test/test-main.mjs`, then run main.ts twice and commit.
